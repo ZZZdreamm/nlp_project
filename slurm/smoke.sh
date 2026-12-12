@@ -36,7 +36,8 @@ command -v uv >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | env UV_
 [ -x "$VENV/bin/python" ] || uv venv --python 3.12 "$VENV"
 source "$VENV/bin/activate"
 uv pip install -e ".[dev,vllm]" --torch-backend=auto
-vllm download-kernels || echo "UWAGA: vllm download-kernels nie powiódł się"   # jądra FlashInfer, zalecane przez vLLM
+uv pip show -q flashinfer-cubin 2>/dev/null || flashinfer download-kernels --mode minimal \
+    || echo "UWAGA: flashinfer download-kernels nie powiódł się"
 python -c "import torch, vllm; print('torch', torch.__version__, 'cuda', torch.version.cuda, '| vllm', vllm.__version__)"
 du -sh "$VENV"; quota -s -f ~ 2>/dev/null | tail -2 || true
 
