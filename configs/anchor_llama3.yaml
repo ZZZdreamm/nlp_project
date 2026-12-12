@@ -1,0 +1,18 @@
+# Przebieg kontrolny: protokół LLM-Inference-Bench (Chitty-Venkata i in., SC24-W), vLLM.
+# Ich wyniki (surowy CSV, Plots/All_results.csv): Meta-Llama-3-8B, A100-SXM-40GB i H100-SXM5-80GB,
+# wejście = wyjście = L, batch 1/16/32/64, TP 1/2/4; throughput = (wejście + wyjście) / czas -> porównujemy total_tok_s.
+# Model jest gated: na klastrze `hf auth login` po uzyskaniu dostępu na huggingface.co/meta-llama/Meta-Llama-3-8B.
+# Uruchomienie: python -m llmbench run --config configs/anchor_llama3.yaml   (TP = liczba GPU w jobie)
+scenarios: [batch]
+models:
+  - {id: meta-llama/Meta-Llama-3-8B, params_b: 8.03}
+tensor_parallel: {sizes: auto, min_params_b: 0}
+batch:
+  sizes: [1, 16, 32, 64]
+  shapes:
+    - {prompt_len: 128, new_tokens: 128}
+    - {prompt_len: 1024, new_tokens: 1024}
+    - {prompt_len: 2048, new_tokens: 2048}
+context:
+  max_model_len: 8192      # natywny kontekst Llama 3
+  yarn: null

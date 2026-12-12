@@ -6,17 +6,18 @@ Narzędzie samo wykrywa GPU, dobiera modele do VRAM-u i zapisuje raport.
 
 ## Szybki start
 ```bash
-./scripts_setup.sh            # venv + zależności (./scripts_setup.sh vllm dodaje vLLM)
+./scripts_setup.sh            # venv (uv) + vLLM; ./scripts_setup.sh hf - tylko HF Transformers
 source .venv/bin/activate
 python -m llmbench info                       # wykryte GPU / środowisko
 python -m llmbench run --backend fake --quick # test bez GPU (symulator)
-python -m llmbench run                        # pełny benchmark na wykrytym GPU (backend hf)
-python -m llmbench run --backend vllm         # ten sam benchmark na vLLM
-python -m llmbench run --models Qwen/Qwen2.5-7B-Instruct --quick
-python -m llmbench compare results/*_hf_*     # porównanie wielu GPU -> results/comparison/comparison.md
+python -m llmbench run                        # pełny benchmark na wykrytym GPU (vLLM, TP = liczba GPU)
+python -m llmbench run --tp 1 2               # tensor parallelism 1 i 2 (przycinane do liczby GPU)
+python -m llmbench run --models Qwen/Qwen3-8B --quick
+python -m llmbench run --config configs/anchor_qwen25.yaml   # przebieg kontrolny vs literatura
+python -m llmbench compare results/*_vllm_*   # porównanie wielu GPU -> results/comparison/comparison.md
 pytest                                        # testy logiki
 ```
-Wynik: `results/<gpu-slug>_<backend>_<czas>/{results.json,report.md,*.png}`.
+Wynik: `results/<gpu-slug>_<backend>_<czas>/{results.json,report.md,config.yaml,*.png,run_*.log}`.
 Wybór GPU na maszynie wielokartowej: `--device N` (lub `CUDA_VISIBLE_DEVICES`).
 
 Pełny opis projektu: [docs/DOKUMENTACJA.md](docs/DOKUMENTACJA.md).
@@ -27,15 +28,21 @@ Pełny opis projektu: [docs/DOKUMENTACJA.md](docs/DOKUMENTACJA.md).
 - `llmbench/bench.py` - scenariusze: latency (b=1), batch scaling, context scaling; OOM jest łapany i raportowany
   jako granica (max batch / max kontekst). Prompty to losowe tokeny o dokładnej długości, generacja greedy bez EOS.
 - Prefill mierzony osobno (generacja 1 tokenu), `TPOT = (T_całość − TTFT)/(n−1)`.
-- Modele dobierane automatycznie: wagi ≤ 70% VRAM (`max_weights_fraction`). Nadpisanie: `--models`.
+- Modele (Qwen3 0.6B-32B) dobierane automatycznie: wagi [GiB] ≤ 80% VRAM × TP (`max_weights_fraction`).
+  Nadpisanie: `--models`. TP > 1 tylko dla modeli ≥ `tensor_parallel.min_params_b`.
+- Każda para (model, TP) działa w osobnym procesie (`llmbench worker`); awaria jednego przebiegu nie przerywa reszty.
+- Maksymalny kontekst w vLLM: model ładowany z YaRN ×4 i `max_model_len=-1`, vLLM sam dobiera największy kontekst
+  mieszczący się w KV-cache; zapisywana jest ta granica i pojemność KV w tokenach, potem przebieg długości do granicy.
 - Pamięć: HF → `torch.cuda.max_memory_allocated`; vLLM prealokuje (`gpu_memory_utilization`), więc
-  mierzona jest pamięć urządzenia (NVML), a max kontekst wynika z limitu `max_model_len`/KV-cache.
+  mierzona jest pamięć kart przebiegu (NVML).
+- Wszystkie parametry pomiaru są w `configs/default.yaml`; `--config X` nakłada X na domyślny config
+  (configi kontrolne `configs/anchor_*.yaml` odtwarzają protokoły z literatury).
 - Raport zawiera też teoretyczny rozmiar KV-cache na token (`2·L·kv_heads·head_dim·bajty`).
 
 ## Dostępne zasoby (z maila prowadzącego)
 | Zasób | Jak |
 |---|---|
-| PLGrid **Athena** (A100) i **Lem** (H100) | założyć konto PLGrid, podać prowadzącego jako opiekuna; `sbatch slurm/run_athena.sh` (uzupełnić grant `-A`) |
+| PLGrid **Athena** (A100) i **Lem** (H100) | instrukcja i smoke test: [docs/PLGRID.md](docs/PLGRID.md) |
 | Klaster Instytutu Informatyki **obelix** | promotor wnioskuje o dostęp |
 | Sprzęt z kartą **24 GB** | kontakt: Mateusz Ostaszewski (dyplomant prowadzącego), ustalić termin |
 | Sprzęt z kartą **8 GB** | mail od 18.12 → dostęp |

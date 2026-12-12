@@ -1,6 +1,7 @@
 """Wykrywanie GPU i środowiska. Działa przez NVML, a gdy go brak - nvidia-smi / torch."""
 from __future__ import annotations
 
+import os
 import platform
 import re
 import socket
@@ -97,6 +98,26 @@ def detect_gpu(index: int = 0) -> GPUInfo:
     except Exception:
         pass
     return info
+
+
+def visible_gpu_count() -> int:
+    """Liczba GPU dostępnych dla procesu: CUDA_VISIBLE_DEVICES (ustawia Slurm), inaczej NVML."""
+    env = os.environ.get("CUDA_VISIBLE_DEVICES")
+    if env is not None:
+        return len([x for x in env.split(",") if x.strip()])
+    info = _nvml_detect(0)
+    return info.count if info else 0
+
+
+def nvml_indices(first: int, n: int) -> list[int]:
+    """Indeksy NVML kart CUDA first..first+n-1. NVML ignoruje CUDA_VISIBLE_DEVICES: jeśli widzi więcej kart niż
+    proces (Slurm bez izolacji cgroup), tłumaczymy przez CUDA_VISIBLE_DEVICES; jeśli tyle samo - numeracja się zgadza."""
+    cuda = list(range(first, first + n))
+    vis = [x.strip() for x in os.environ.get("CUDA_VISIBLE_DEVICES", "").split(",") if x.strip()]
+    info = _nvml_detect(0)
+    if not vis or not info or info.count == len(vis) or not all(v.isdigit() for v in vis):
+        return cuda
+    return [int(vis[i]) for i in cuda]
 
 
 def used_memory_gb(index: int = 0) -> float | None:

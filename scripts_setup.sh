@@ -1,10 +1,14 @@
 #!/bin/bash
-# Tworzy venv i instaluje zależności. Użycie: ./scripts_setup.sh [hf|vllm]
+# Lokalnie: venv + zależności przez uv. Użycie: ./scripts_setup.sh [vllm|hf]   (domyślnie vllm)
+# vLLM ma własną przypiętą wersję torcha, dlatego torch nie jest instalowany osobno.
+# Na klastrze PLGrid instalację robi slurm/smoke.sh (patrz docs/PLGRID.md).
 set -euo pipefail
-python3 -m venv .venv && source .venv/bin/activate
-pip install -U pip
-pip install -e ".[dev]"
-# torch: na klastrze użyj modułu CUDA zgodnego z wersją (module load CUDA/...), lokalnie:
-pip install torch transformers accelerate
-[ "${1:-hf}" = "vllm" ] && pip install vllm
+command -v uv >/dev/null || { echo "Brak uv - instalacja: https://docs.astral.sh/uv/"; exit 1; }
+[ -d .venv ] || uv venv --python 3.12 .venv
+source .venv/bin/activate
+if [ "${1:-vllm}" = "vllm" ]; then
+  uv pip install -e ".[dev]" vllm --torch-backend=auto
+else
+  uv pip install -e ".[dev,hf]" --torch-backend=auto
+fi
 python -m llmbench info

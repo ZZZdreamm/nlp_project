@@ -1,0 +1,16 @@
+# Przebieg kontrolny: protokół Qwen2.5 Speed Benchmark (qwen.readthedocs.io/en/v2.5/benchmark/speed_benchmark.html).
+# Ich wyniki: A100 80GB, vLLM 0.6.3, BF16, batch 1, 2048 tokenów wyjścia, gpu_memory_utilization 0.9,
+# max_model_len 32768; Qwen2.5-7B-Instruct: 84.28 / 80.70 / 77.69 / 70.33 tok/s dla wejścia 1 / 6144 / 14336 / 30720.
+# Ich tok/s to tokeny wyjściowe / czas -> porównujemy throughput_tok_s ("tok/s (e2e)" w raporcie).
+# Uruchomienie: python -m llmbench run --config configs/anchor_qwen25.yaml   (1 GPU)
+scenarios: [context]
+models:
+  - {id: Qwen/Qwen2.5-7B-Instruct, params_b: 7.62}
+tensor_parallel: {sizes: [1], min_params_b: 0}
+context:
+  lengths: [1, 6144, 14336, 30720]
+  new_tokens: 2048
+  warmup: 1
+  repeats: 2
+  max_model_len: 32768
+  yarn: null

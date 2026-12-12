@@ -1,18 +1,25 @@
-# Konfiguracja benchmarku. Nadpisywalna flagami CLI.
-backend: hf            # hf | vllm | fake
+# Konfiguracja benchmarku. Plik podany przez --config jest nakładany (deep merge) na ten plik.
+backend: vllm          # vllm | hf | fake
 dtype: auto            # auto (bf16 jeśli GPU wspiera, inaczej fp16) | bf16 | fp16
 seed: 0
+scenarios: [latency, batch, context]
 
-# Modele (ungated, rodzina Qwen2.5). params_b służy do automatycznego doboru
-# modeli do VRAM-u (wagi muszą zająć <= max_weights_fraction pamięci GPU).
+# Modele: Qwen3 dense (bez logowania, GQA we wszystkich warstwach). params_b (z safetensors) służy do
+# doboru modeli do VRAM: wagi [GiB] <= max_weights_fraction * VRAM [GiB] * TP.
 models:
-  - {id: Qwen/Qwen2.5-0.5B-Instruct, params_b: 0.5}
-  - {id: Qwen/Qwen2.5-1.5B-Instruct, params_b: 1.5}
-  - {id: Qwen/Qwen2.5-3B-Instruct,   params_b: 3.1}
-  - {id: Qwen/Qwen2.5-7B-Instruct,   params_b: 7.6}
-  - {id: Qwen/Qwen2.5-14B-Instruct,  params_b: 14.8}
-  - {id: Qwen/Qwen2.5-32B-Instruct,  params_b: 32.8}
-max_weights_fraction: 0.7
+  - {id: Qwen/Qwen3-0.6B, params_b: 0.752}
+  - {id: Qwen/Qwen3-1.7B, params_b: 2.03}
+  - {id: Qwen/Qwen3-4B,   params_b: 4.02}
+  - {id: Qwen/Qwen3-8B,   params_b: 8.19}
+  - {id: Qwen/Qwen3-14B,  params_b: 14.77}
+  - {id: Qwen/Qwen3-32B,  params_b: 32.76}
+max_weights_fraction: 0.8
+
+tensor_parallel:
+  sizes: auto          # auto = liczba GPU widocznych w jobie | lista, np. [1, 2, 4] (przycinana do liczby GPU)
+  min_params_b: 4      # TP > 1 tylko dla modeli od tego rozmiaru (dotyczy modeli z listy, nie --models)
+
+prompt_token_range: [100, 30000]   # prompty to losowe id tokenów z tego zakresu (górna granica <= vocab)
 
 latency:               # batch=1, pomiar TTFT / TPOT / tok/s
   prompt_len: 128
@@ -22,14 +29,40 @@ latency:               # batch=1, pomiar TTFT / TPOT / tok/s
 
 batch:                 # skalowanie przepustowości z rozmiarem batcha
   sizes: [1, 2, 4, 8, 16, 32, 64]
-  prompt_len: 128
-  new_tokens: 64
+  shapes:              # kształty zapytań (długość promptu, liczba generowanych tokenów)
+    - {prompt_len: 128, new_tokens: 64}
+  warmup: 1            # tylko przed pierwszym punktem danego kształtu
+  repeats: 2
 
-context:               # maksymalny użyteczny kontekst (do OOM lub limitu modelu)
+context:               # maksymalny użyteczny kontekst
   lengths: [512, 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072]
   new_tokens: 32
-  max_model_len_cap: 32768   # twardy limit (Qwen2.5 natywnie 32k)
+  warmup: 0
+  repeats: 1
+  max_model_len: auto  # auto = vLLM dobiera największy kontekst mieszczący się w pamięci | liczba tokenów
+  yarn:                # rozszerzenie kontekstu YaRN (Qwen3: 32 768 -> 131 072); null = wyłączone
+    factor: 4.0
+    original_max_position_embeddings: 32768
 
-vllm:
+vllm:                  # argumenty vllm.LLM (przekazywane wprost)
   gpu_memory_utilization: 0.90
   enforce_eager: false
+  enable_prefix_caching: false   # pomiar powtarza te same prompty - z cache prefill byłby pomijany
+
+gpu_bandwidth_gbs:     # przepustowość pamięci [GB/s] wg kart katalogowych; klucz = podciąg nazwy GPU z NVML
+  A100-SXM4-40GB: 1555   # Athena
+  A100-PCIE-40GB: 1555
+  A100-SXM4-80GB: 2039
+  A100 80GB PCIe: 1935
+  H100 80GB HBM3: 3350   # H100 SXM5 80GB
+  H100 NVL: 3900
+  H100 PCIe: 2000
+  RTX 3090: 936
+  RTX 4090: 1008
+  RTX 5060 Ti: 448       # NVIDIA nie podaje; 128 bit x 28 Gbps (recenzje)
+  # Lem (H100 ~94 GB): dopisać po odczytaniu nazwy karty z nvidia-smi w smoke teście
+
+quick:                 # nadpisania dla --quick (krótki przebieg sprawdzający)
+  latency: {new_tokens: 32, repeats: 1}
+  batch: {sizes: [1, 4, 16], shapes: [{prompt_len: 128, new_tokens: 16}]}
+  context: {lengths: [512, 2048, 8192], new_tokens: 8}
