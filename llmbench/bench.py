@@ -31,13 +31,15 @@ def measure(be: Backend, prompts, new_tokens: int, repeats: int = 1, warmup: int
         tot.append(_timed(be, prompts, new_tokens))
     b, n = len(prompts), len(prompts[0])
     ttft, total = st.median(pre), st.median(tot)
-    decode = max(total - ttft, 1e-9)
+    decode = total - ttft
+    invalid = decode <= 0  # prefill dłuższy niż całe wywołanie (np. jednorazowa rozgrzewka) - decode nie do wyznaczenia
     steps = max(new_tokens - 1, 1)
     return {
         "batch": b, "prompt_len": n, "new_tokens": new_tokens,
         "ttft_s": ttft,
-        "tpot_ms": decode / steps * 1000,
-        "decode_tok_s": b * steps / decode,             # przepustowość generacji
+        "invalid": invalid,
+        "tpot_ms": None if invalid else decode / steps * 1000,
+        "decode_tok_s": None if invalid else b * steps / decode,   # przepustowość generacji
         "prefill_tok_s": b * n / ttft,
         "e2e_s": total,
         "throughput_tok_s": b * new_tokens / total,     # tokeny wyjściowe / czas
@@ -60,10 +62,9 @@ def run_batch_scaling(be, cfg, rng):
     c, rows = cfg["batch"], []
     for shape in c["shapes"]:
         n, new = shape["prompt_len"], shape["new_tokens"]
-        for i, b in enumerate(c["sizes"]):
+        for b in c["sizes"]:
             try:
-                rows.append(measure(be, _prompts(be, cfg, b, n, rng), new, c["repeats"],
-                                    c["warmup"] if i == 0 else 0))
+                rows.append(measure(be, _prompts(be, cfg, b, n, rng), new, c["repeats"], c["warmup"]))
             except OOMError:
                 rows.append({"batch": b, "prompt_len": n, "new_tokens": new, "oom": True})
                 break

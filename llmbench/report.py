@@ -105,7 +105,7 @@ def write_report(result: dict, outdir: Path) -> Path:
             for r in m["batch"]:
                 L.append(f"| {r['prompt_len']} | {r['new_tokens']} | {r['batch']} | OOM | | | | |" if r.get("oom") else
                          f"| {r['prompt_len']} | {r['new_tokens']} | {r['batch']} | {r['throughput_tok_s']:.1f} | "
-                         f"{r['total_tok_s']:.1f} | {r['tpot_ms']:.1f} | {r['ttft_s']:.3f} | {_f(r['peak_mem_gb'], '.2f')} |")
+                         f"{r['total_tok_s']:.1f} | {_f(r['tpot_ms'])} | {r['ttft_s']:.3f} | {_f(r['peak_mem_gb'], '.2f')} |")
         if m.get("context") is not None:
             L += ["", "### Skalowanie kontekstu (batch=1)", "",
                   "| kontekst | TTFT [s] | prefill tok/s | decode tok/s | tok/s (e2e) | peak mem [GB] |",
@@ -113,7 +113,7 @@ def write_report(result: dict, outdir: Path) -> Path:
             for r in m["context"]:
                 L.append(f"| {r['prompt_len']} | OOM | | | | |" if r.get("oom") else
                          f"| {r['prompt_len']} | {r['ttft_s']:.3f} | {r['prefill_tok_s']:.0f} | "
-                         f"{r['decode_tok_s']:.1f} | {r['throughput_tok_s']:.1f} | {_f(r['peak_mem_gb'], '.2f')} |")
+                         f"{_f(r['decode_tok_s'])} | {r['throughput_tok_s']:.1f} | {_f(r['peak_mem_gb'], '.2f')} |")
         if m.get("errors"):
             L += ["", "Błędy: " + "; ".join(f"{k}: {v[:80]}" for k, v in m["errors"].items())]
     plots = _plot_model_set(models, outdir, g["name"], "")

@@ -31,13 +31,13 @@ batch:                 # skalowanie przepustowości z rozmiarem batcha
   sizes: [1, 2, 4, 8, 16, 32, 64]
   shapes:              # kształty zapytań (długość promptu, liczba generowanych tokenów)
     - {prompt_len: 128, new_tokens: 64}
-  warmup: 1            # tylko przed pierwszym punktem danego kształtu
+  warmup: 1            # przed każdym punktem (nowy rozmiar batcha = nowe kształty w silniku)
   repeats: 2
 
 context:               # maksymalny użyteczny kontekst
   lengths: [512, 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072]
   new_tokens: 32
-  warmup: 0
+  warmup: 1            # przed każdą długością; bez tego pierwsze długości łapały jednorazowe narzuty (Lem, TP=4)
   repeats: 1
   max_model_len: auto  # auto = vLLM dobiera największy kontekst mieszczący się w pamięci | liczba tokenów
   yarn:                # rozszerzenie kontekstu YaRN (Qwen3: 32 768 -> 131 072); null = wyłączone

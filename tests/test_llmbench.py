@@ -1,9 +1,10 @@
 import json
 import random
+import time
 
 import pytest
 
-from llmbench import backends, bench, cli, gpu, theory
+from llmbench import backends, bench, cli, gpu, report, theory
 from llmbench.backends import FakeBackend
 
 CFG = cli.load_config(None)
@@ -264,3 +265,43 @@ def test_gpu_bandwidth_exact_name_wins():
     assert theory.gpu_bandwidth_gbs("NVIDIA H100", t) == 3350        # Lem: sama nazwa, bez sufiksu
     assert theory.gpu_bandwidth_gbs("NVIDIA H100 NVL", t) == 3900
     assert theory.gpu_bandwidth_gbs("NVIDIA H100 PCIe", t) is None   # brak dokładnej nazwy = brak wartości
+
+
+class SlowPrefillBackend(FakeBackend):
+    """Pierwsze wywołanie 1-tokenowe wolniejsze niż całość - jak jednorazowa rozgrzewka w vLLM przy TP=4."""
+    def generate(self, prompts, new_tokens):
+        time.sleep(0.05 if new_tokens == 1 else 0.001)
+
+
+def test_measure_marks_invalid_decode():
+    r = bench.measure(SlowPrefillBackend(), [[1] * 10], 8)
+    assert r["invalid"] is True and r["decode_tok_s"] is None and r["tpot_ms"] is None
+    assert r["throughput_tok_s"] > 0      # przepustowość e2e liczona z całego wywołania nadal ma sens
+
+
+def test_report_renders_invalid_rows(tmp_path):
+    res = bench.run_model(SlowPrefillBackend(), {"id": "x/slow", "params_b": 1},
+                          cfg_with(scenarios=["batch", "context"], batch={"sizes": [1]},
+                                   context={"lengths": [512], "max_model_len": 4096}),
+                          random.Random(0), **QUIET)
+    result = {"gpu": gpu.GPUInfo(name="X", memory_total_gb=1).to_dict(), "system": {"hostname": "h", "cpu_cores": 1,
+              "ram_gb": 1, "packages": {}}, "meta": {"backend": "fake", "dtype": "bf16", "timestamp": "t"}, "models": [res]}
+    rep = report.write_report(result, tmp_path).read_text()
+    assert "| 512 |" in rep
+
+
+class CountingBackend(FakeBackend):
+    warmups = 0
+
+    def generate(self, prompts, new_tokens):
+        if new_tokens == 2:
+            CountingBackend.warmups += 1
+        super().generate(prompts, new_tokens)
+
+
+def test_warmup_before_each_point():
+    CountingBackend.warmups = 0
+    cfg = cfg_with(scenarios=["batch", "context"], batch={"sizes": [1, 2, 4], "warmup": 1},
+                   context={"lengths": [512, 1024], "warmup": 1, "max_model_len": 4096})
+    bench.run_model(CountingBackend(), {"id": "x/c", "params_b": 1}, cfg, random.Random(0), **QUIET)
+    assert CountingBackend.warmups == 3 + 2
