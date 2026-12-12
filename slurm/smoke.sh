@@ -35,8 +35,23 @@ step "Instalacja (uv + Python 3.12 + vLLM)"
 command -v uv >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | env UV_NO_MODIFY_PATH=1 sh
 [ -x "$VENV/bin/python" ] || uv venv --python 3.12 "$VENV"
 source "$VENV/bin/activate"
-uv pip install -e ".[dev]" vllm --torch-backend=auto
+uv pip install -e ".[dev,vllm]" --torch-backend=auto
+vllm download-kernels || echo "UWAGA: vllm download-kernels nie powiódł się"   # jądra FlashInfer, zalecane przez vLLM
 python -c "import torch, vllm; print('torch', torch.__version__, 'cuda', torch.version.cuda, '| vllm', vllm.__version__)"
+du -sh "$VENV"; quota -s -f ~ 2>/dev/null | tail -2 || true
+
+step "Przepustowość pamięci GPU (kopiowanie 4 GiB; informacyjnie, do weryfikacji wartości z karty katalogowej)"
+python - <<'PY'
+import time, torch
+a = torch.empty(2 * 2**30, dtype=torch.bfloat16, device="cuda"); b = torch.empty_like(a)
+for _ in range(3):
+    b.copy_(a)
+torch.cuda.synchronize(); t = time.perf_counter()
+for _ in range(20):
+    b.copy_(a)
+torch.cuda.synchronize()
+print(f"{torch.cuda.get_device_name()}: {2 * a.nbytes * 20 / (time.perf_counter() - t) / 1e9:.0f} GB/s (odczyt + zapis)")
+PY
 
 step "llmbench"
 python -m llmbench info
@@ -44,7 +59,7 @@ python -m llmbench run --backend vllm --models "$MODEL" --quick
 
 NGPU=$(echo "${CUDA_VISIBLE_DEVICES:-0}" | tr ',' '\n' | wc -l)
 step "Podsumowanie llmbench (kolumny Granica kontekstu i KV [tok] nie powinny być puste)"
-sed -n '/^## Podsumowanie/,/^## [^P]/p' results/*_"${SLURM_JOB_ID}"/report.md || true
+awk '/^## Podsumowanie/{p=1} p && /^## .*\//{exit} p' results/*_"${SLURM_JOB_ID}"/report.md || true
 
 step "vllm bench latency, TP=$NGPU (porównanie z llmbench --quick: wejście 128, wyjście 32, batch 1)"
 vllm bench latency --model "$MODEL" --tensor-parallel-size "$NGPU" --disable-prefix-caching \

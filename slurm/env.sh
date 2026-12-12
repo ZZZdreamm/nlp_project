@@ -12,12 +12,14 @@
 export LLMBENCH_BASE LLMBENCH_ENV
 export VENV="$LLMBENCH_ENV/venv"
 export HF_HOME="$LLMBENCH_BASE/hf"
+export HF_TOKEN_PATH="$HOME/.cache/huggingface/token"   # token HF w $HOME, nie we współdzielonym katalogu grupy
 export XDG_CACHE_HOME="$LLMBENCH_ENV/cache"
 export VLLM_CACHE_ROOT="$XDG_CACHE_HOME/vllm"
 export TRITON_CACHE_DIR="$XDG_CACHE_HOME/triton"
 # Cache instalatora potrzebny tylko w trakcie instalacji -> $TMPDIR joba (Slurm go tworzy i sprząta).
 export UV_CACHE_DIR="${TMPDIR:-$XDG_CACHE_HOME}/uv"
 export PIP_CACHE_DIR="${TMPDIR:-$XDG_CACHE_HOME}/pip"
+export UV_LINK_MODE=copy       # cache i venv są na różnych dyskach, twarde linki i tak nie działają
 export UV_PYTHON_INSTALL_DIR="$LLMBENCH_ENV/python"
 export PATH="$HOME/.local/bin:$PATH"
 mkdir -p "$HF_HOME" "$XDG_CACHE_HOME"

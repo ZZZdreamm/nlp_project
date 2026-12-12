@@ -152,7 +152,7 @@ def literature_rows(results: list[dict], literature: list[dict], bw_table: dict)
                             (e["prompt_len"], e["new_tokens"], e["batch"]):
                         continue
                     ours, gname = row[e["metric"]], r["gpu"]["name"]
-                    bw_o, bw_l = gpu_bandwidth_gbs(gname, bw_table), bw_table.get(e["gpu"])
+                    bw_o, bw_l = gpu_bandwidth_gbs(gname, bw_table), gpu_bandwidth_gbs(e["gpu"], bw_table)
                     scaled = ours / (e["value"] * bw_o / bw_l) if e["batch"] == 1 and bw_o and bw_l else None
                     L.append(f"| {e['source']} | {e['model'].split('/')[-1]} | {e['scenario']} | {e['tp']} | "
                              f"{e['prompt_len']}/{e['new_tokens']} | {e['batch']} | {e['gpu']} | {e['value']} | "

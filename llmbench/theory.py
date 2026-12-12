@@ -19,9 +19,8 @@ def decode_roofline_tok_s(bandwidth_gbs: float, params_b: float, tp: int = 1, by
 
 
 def gpu_bandwidth_gbs(gpu_name: str, table: dict) -> float | None:
-    """Przepustowość pamięci z tabeli configu; klucz to podciąg nazwy GPU (najdłuższe dopasowanie wygrywa)."""
-    hits = [k for k in table if k.lower() in gpu_name.lower()]
-    return table[max(hits, key=len)] if hits else None
+    """Przepustowość pamięci z tabeli configu; klucz to dokładna nazwa karty z nvidia-smi (bez względu na wielkość liter)."""
+    return {k.lower(): v for k, v in table.items()}.get(gpu_name.lower())
 
 
 def annotate(run: dict, gpu_name: str, vram_gib: float, cfg: dict) -> dict:

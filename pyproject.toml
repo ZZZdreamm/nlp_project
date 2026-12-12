@@ -7,7 +7,7 @@ dependencies = ["pyyaml", "numpy", "psutil", "nvidia-ml-py", "matplotlib"]
 
 [project.optional-dependencies]
 hf = ["torch", "transformers>=4.44", "accelerate"]
-vllm = ["vllm"]
+vllm = ["vllm==0.35.0"]   # ta sama wersja na wszystkich maszynach (porównywalność wyników)
 dev = ["pytest"]
 
 [project.scripts]

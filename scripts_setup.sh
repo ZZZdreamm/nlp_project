@@ -7,7 +7,8 @@ command -v uv >/dev/null || { echo "Brak uv - instalacja: https://docs.astral.sh
 [ -d .venv ] || uv venv --python 3.12 .venv
 source .venv/bin/activate
 if [ "${1:-vllm}" = "vllm" ]; then
-  uv pip install -e ".[dev]" vllm --torch-backend=auto
+  uv pip install -e ".[dev,vllm]" --torch-backend=auto
+  vllm download-kernels
 else
   uv pip install -e ".[dev,hf]" --torch-backend=auto
 fi

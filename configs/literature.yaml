@@ -1,6 +1,6 @@
 # Wyniki z literatury do porównania (python -m llmbench compare). Każdy wpis wskazuje wiersz pomiaru:
 # model, tp, scenario (batch|context|latency), prompt_len, new_tokens, batch, metric (pole wiersza), value.
-# gpu = klucz z gpu_bandwidth_gbs (configs/default.yaml) - przy batch=1 compare skaluje wynik przepustowością pamięci.
+# gpu = nazwa karty z nvidia-smi, jak klucze gpu_bandwidth_gbs (configs/default.yaml) - przy batch=1 compare skaluje wynik przepustowością pamięci.
 #
 # [13] Qwen2.5 Speed Benchmark, https://qwen.readthedocs.io/en/v2.5/benchmark/speed_benchmark.html
 #      A100 80GB, vLLM 0.6.3, BF16, batch 1, 2048 tokenów wyjścia (protokół: configs/anchor_qwen25.yaml).
@@ -8,67 +8,67 @@
 #      vLLM, Meta-Llama-3-8B, wejście = wyjście = L, throughput = (wejście + wyjście) / czas
 #      (protokół: configs/anchor_llama3.yaml). Wiersze wygenerowane z CSV 2026-12-09.
 literature:
-  - {source: "Qwen2.5 Speed Benchmark [13]", model: Qwen/Qwen2.5-7B-Instruct, gpu: "A100-SXM4-80GB", tp: 1, scenario: context, prompt_len: 1, new_tokens: 2048, batch: 1, metric: throughput_tok_s, value: 84.28}
-  - {source: "Qwen2.5 Speed Benchmark [13]", model: Qwen/Qwen2.5-7B-Instruct, gpu: "A100-SXM4-80GB", tp: 1, scenario: context, prompt_len: 6144, new_tokens: 2048, batch: 1, metric: throughput_tok_s, value: 80.70}
-  - {source: "Qwen2.5 Speed Benchmark [13]", model: Qwen/Qwen2.5-7B-Instruct, gpu: "A100-SXM4-80GB", tp: 1, scenario: context, prompt_len: 14336, new_tokens: 2048, batch: 1, metric: throughput_tok_s, value: 77.69}
-  - {source: "Qwen2.5 Speed Benchmark [13]", model: Qwen/Qwen2.5-7B-Instruct, gpu: "A100-SXM4-80GB", tp: 1, scenario: context, prompt_len: 30720, new_tokens: 2048, batch: 1, metric: throughput_tok_s, value: 70.33}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "A100-SXM4-40GB", tp: 1, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 1, metric: total_tok_s, value: 140.2}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "A100-SXM4-40GB", tp: 1, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 16, metric: total_tok_s, value: 1869.0}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "A100-SXM4-40GB", tp: 1, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 32, metric: total_tok_s, value: 3136.7}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "A100-SXM4-40GB", tp: 1, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 64, metric: total_tok_s, value: 4981.9}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "A100-SXM4-40GB", tp: 1, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 1, metric: total_tok_s, value: 137.1}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "A100-SXM4-40GB", tp: 1, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 16, metric: total_tok_s, value: 1645.4}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "A100-SXM4-40GB", tp: 1, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 32, metric: total_tok_s, value: 2486.6}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "A100-SXM4-40GB", tp: 1, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 64, metric: total_tok_s, value: 3624.6}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "A100-SXM4-40GB", tp: 1, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 1, metric: total_tok_s, value: 136.2}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "A100-SXM4-40GB", tp: 1, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 16, metric: total_tok_s, value: 1422.5}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "A100-SXM4-40GB", tp: 1, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 32, metric: total_tok_s, value: 1980.0}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "A100-SXM4-40GB", tp: 1, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 64, metric: total_tok_s, value: 2084.8}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "A100-SXM4-40GB", tp: 2, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 1, metric: total_tok_s, value: 203.7}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "A100-SXM4-40GB", tp: 2, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 16, metric: total_tok_s, value: 2667.8}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "A100-SXM4-40GB", tp: 2, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 32, metric: total_tok_s, value: 4605.4}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "A100-SXM4-40GB", tp: 2, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 64, metric: total_tok_s, value: 6813.3}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "A100-SXM4-40GB", tp: 2, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 1, metric: total_tok_s, value: 204.0}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "A100-SXM4-40GB", tp: 2, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 16, metric: total_tok_s, value: 2261.3}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "A100-SXM4-40GB", tp: 2, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 32, metric: total_tok_s, value: 3758.8}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "A100-SXM4-40GB", tp: 2, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 64, metric: total_tok_s, value: 5071.8}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "A100-SXM4-40GB", tp: 2, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 1, metric: total_tok_s, value: 201.2}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "A100-SXM4-40GB", tp: 2, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 16, metric: total_tok_s, value: 1995.9}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "A100-SXM4-40GB", tp: 2, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 32, metric: total_tok_s, value: 3106.1}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "A100-SXM4-40GB", tp: 2, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 64, metric: total_tok_s, value: 3895.0}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "H100 80GB HBM3", tp: 1, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 1, metric: total_tok_s, value: 257.6}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "H100 80GB HBM3", tp: 1, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 16, metric: total_tok_s, value: 3515.6}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "H100 80GB HBM3", tp: 1, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 32, metric: total_tok_s, value: 6269.9}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "H100 80GB HBM3", tp: 1, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 64, metric: total_tok_s, value: 9704.7}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "H100 80GB HBM3", tp: 1, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 1, metric: total_tok_s, value: 252.9}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "H100 80GB HBM3", tp: 1, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 16, metric: total_tok_s, value: 2972.2}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "H100 80GB HBM3", tp: 1, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 32, metric: total_tok_s, value: 5019.3}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "H100 80GB HBM3", tp: 1, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 64, metric: total_tok_s, value: 6968.7}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "H100 80GB HBM3", tp: 1, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 1, metric: total_tok_s, value: 251.3}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "H100 80GB HBM3", tp: 1, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 16, metric: total_tok_s, value: 2567.0}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "H100 80GB HBM3", tp: 1, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 32, metric: total_tok_s, value: 4138.1}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "H100 80GB HBM3", tp: 1, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 64, metric: total_tok_s, value: 5437.0}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "H100 80GB HBM3", tp: 2, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 1, metric: total_tok_s, value: 300.7}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "H100 80GB HBM3", tp: 2, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 16, metric: total_tok_s, value: 4114.2}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "H100 80GB HBM3", tp: 2, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 32, metric: total_tok_s, value: 7042.5}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "H100 80GB HBM3", tp: 2, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 64, metric: total_tok_s, value: 10650.7}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "H100 80GB HBM3", tp: 2, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 1, metric: total_tok_s, value: 306.3}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "H100 80GB HBM3", tp: 2, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 16, metric: total_tok_s, value: 3389.5}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "H100 80GB HBM3", tp: 2, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 32, metric: total_tok_s, value: 5753.9}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "H100 80GB HBM3", tp: 2, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 64, metric: total_tok_s, value: 8340.8}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "H100 80GB HBM3", tp: 2, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 1, metric: total_tok_s, value: 302.0}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "H100 80GB HBM3", tp: 2, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 16, metric: total_tok_s, value: 3169.5}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "H100 80GB HBM3", tp: 2, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 32, metric: total_tok_s, value: 4831.7}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "H100 80GB HBM3", tp: 2, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 64, metric: total_tok_s, value: 6617.7}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "H100 80GB HBM3", tp: 4, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 1, metric: total_tok_s, value: 336.8}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "H100 80GB HBM3", tp: 4, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 16, metric: total_tok_s, value: 5071.7}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "H100 80GB HBM3", tp: 4, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 32, metric: total_tok_s, value: 8451.0}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "H100 80GB HBM3", tp: 4, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 64, metric: total_tok_s, value: 12527.3}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "H100 80GB HBM3", tp: 4, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 1, metric: total_tok_s, value: 340.4}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "H100 80GB HBM3", tp: 4, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 16, metric: total_tok_s, value: 4205.4}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "H100 80GB HBM3", tp: 4, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 32, metric: total_tok_s, value: 6752.6}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "H100 80GB HBM3", tp: 4, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 64, metric: total_tok_s, value: 9601.9}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "H100 80GB HBM3", tp: 4, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 1, metric: total_tok_s, value: 341.7}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "H100 80GB HBM3", tp: 4, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 16, metric: total_tok_s, value: 4033.0}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "H100 80GB HBM3", tp: 4, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 32, metric: total_tok_s, value: 5976.8}
-  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "H100 80GB HBM3", tp: 4, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 64, metric: total_tok_s, value: 7862.1}
+  - {source: "Qwen2.5 Speed Benchmark [13]", model: Qwen/Qwen2.5-7B-Instruct, gpu: "NVIDIA A100-SXM4-80GB", tp: 1, scenario: context, prompt_len: 1, new_tokens: 2048, batch: 1, metric: throughput_tok_s, value: 84.28}
+  - {source: "Qwen2.5 Speed Benchmark [13]", model: Qwen/Qwen2.5-7B-Instruct, gpu: "NVIDIA A100-SXM4-80GB", tp: 1, scenario: context, prompt_len: 6144, new_tokens: 2048, batch: 1, metric: throughput_tok_s, value: 80.70}
+  - {source: "Qwen2.5 Speed Benchmark [13]", model: Qwen/Qwen2.5-7B-Instruct, gpu: "NVIDIA A100-SXM4-80GB", tp: 1, scenario: context, prompt_len: 14336, new_tokens: 2048, batch: 1, metric: throughput_tok_s, value: 77.69}
+  - {source: "Qwen2.5 Speed Benchmark [13]", model: Qwen/Qwen2.5-7B-Instruct, gpu: "NVIDIA A100-SXM4-80GB", tp: 1, scenario: context, prompt_len: 30720, new_tokens: 2048, batch: 1, metric: throughput_tok_s, value: 70.33}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA A100-SXM4-40GB", tp: 1, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 1, metric: total_tok_s, value: 140.2}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA A100-SXM4-40GB", tp: 1, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 16, metric: total_tok_s, value: 1869.0}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA A100-SXM4-40GB", tp: 1, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 32, metric: total_tok_s, value: 3136.7}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA A100-SXM4-40GB", tp: 1, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 64, metric: total_tok_s, value: 4981.9}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA A100-SXM4-40GB", tp: 1, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 1, metric: total_tok_s, value: 137.1}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA A100-SXM4-40GB", tp: 1, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 16, metric: total_tok_s, value: 1645.4}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA A100-SXM4-40GB", tp: 1, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 32, metric: total_tok_s, value: 2486.6}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA A100-SXM4-40GB", tp: 1, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 64, metric: total_tok_s, value: 3624.6}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA A100-SXM4-40GB", tp: 1, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 1, metric: total_tok_s, value: 136.2}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA A100-SXM4-40GB", tp: 1, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 16, metric: total_tok_s, value: 1422.5}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA A100-SXM4-40GB", tp: 1, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 32, metric: total_tok_s, value: 1980.0}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA A100-SXM4-40GB", tp: 1, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 64, metric: total_tok_s, value: 2084.8}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA A100-SXM4-40GB", tp: 2, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 1, metric: total_tok_s, value: 203.7}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA A100-SXM4-40GB", tp: 2, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 16, metric: total_tok_s, value: 2667.8}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA A100-SXM4-40GB", tp: 2, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 32, metric: total_tok_s, value: 4605.4}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA A100-SXM4-40GB", tp: 2, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 64, metric: total_tok_s, value: 6813.3}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA A100-SXM4-40GB", tp: 2, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 1, metric: total_tok_s, value: 204.0}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA A100-SXM4-40GB", tp: 2, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 16, metric: total_tok_s, value: 2261.3}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA A100-SXM4-40GB", tp: 2, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 32, metric: total_tok_s, value: 3758.8}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA A100-SXM4-40GB", tp: 2, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 64, metric: total_tok_s, value: 5071.8}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA A100-SXM4-40GB", tp: 2, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 1, metric: total_tok_s, value: 201.2}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA A100-SXM4-40GB", tp: 2, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 16, metric: total_tok_s, value: 1995.9}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA A100-SXM4-40GB", tp: 2, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 32, metric: total_tok_s, value: 3106.1}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA A100-SXM4-40GB", tp: 2, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 64, metric: total_tok_s, value: 3895.0}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA H100 80GB HBM3", tp: 1, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 1, metric: total_tok_s, value: 257.6}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA H100 80GB HBM3", tp: 1, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 16, metric: total_tok_s, value: 3515.6}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA H100 80GB HBM3", tp: 1, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 32, metric: total_tok_s, value: 6269.9}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA H100 80GB HBM3", tp: 1, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 64, metric: total_tok_s, value: 9704.7}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA H100 80GB HBM3", tp: 1, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 1, metric: total_tok_s, value: 252.9}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA H100 80GB HBM3", tp: 1, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 16, metric: total_tok_s, value: 2972.2}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA H100 80GB HBM3", tp: 1, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 32, metric: total_tok_s, value: 5019.3}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA H100 80GB HBM3", tp: 1, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 64, metric: total_tok_s, value: 6968.7}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA H100 80GB HBM3", tp: 1, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 1, metric: total_tok_s, value: 251.3}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA H100 80GB HBM3", tp: 1, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 16, metric: total_tok_s, value: 2567.0}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA H100 80GB HBM3", tp: 1, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 32, metric: total_tok_s, value: 4138.1}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA H100 80GB HBM3", tp: 1, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 64, metric: total_tok_s, value: 5437.0}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA H100 80GB HBM3", tp: 2, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 1, metric: total_tok_s, value: 300.7}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA H100 80GB HBM3", tp: 2, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 16, metric: total_tok_s, value: 4114.2}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA H100 80GB HBM3", tp: 2, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 32, metric: total_tok_s, value: 7042.5}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA H100 80GB HBM3", tp: 2, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 64, metric: total_tok_s, value: 10650.7}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA H100 80GB HBM3", tp: 2, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 1, metric: total_tok_s, value: 306.3}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA H100 80GB HBM3", tp: 2, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 16, metric: total_tok_s, value: 3389.5}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA H100 80GB HBM3", tp: 2, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 32, metric: total_tok_s, value: 5753.9}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA H100 80GB HBM3", tp: 2, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 64, metric: total_tok_s, value: 8340.8}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA H100 80GB HBM3", tp: 2, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 1, metric: total_tok_s, value: 302.0}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA H100 80GB HBM3", tp: 2, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 16, metric: total_tok_s, value: 3169.5}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA H100 80GB HBM3", tp: 2, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 32, metric: total_tok_s, value: 4831.7}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA H100 80GB HBM3", tp: 2, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 64, metric: total_tok_s, value: 6617.7}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA H100 80GB HBM3", tp: 4, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 1, metric: total_tok_s, value: 336.8}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA H100 80GB HBM3", tp: 4, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 16, metric: total_tok_s, value: 5071.7}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA H100 80GB HBM3", tp: 4, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 32, metric: total_tok_s, value: 8451.0}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA H100 80GB HBM3", tp: 4, scenario: batch, prompt_len: 128, new_tokens: 128, batch: 64, metric: total_tok_s, value: 12527.3}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA H100 80GB HBM3", tp: 4, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 1, metric: total_tok_s, value: 340.4}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA H100 80GB HBM3", tp: 4, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 16, metric: total_tok_s, value: 4205.4}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA H100 80GB HBM3", tp: 4, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 32, metric: total_tok_s, value: 6752.6}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA H100 80GB HBM3", tp: 4, scenario: batch, prompt_len: 1024, new_tokens: 1024, batch: 64, metric: total_tok_s, value: 9601.9}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA H100 80GB HBM3", tp: 4, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 1, metric: total_tok_s, value: 341.7}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA H100 80GB HBM3", tp: 4, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 16, metric: total_tok_s, value: 4033.0}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA H100 80GB HBM3", tp: 4, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 32, metric: total_tok_s, value: 5976.8}
+  - {source: "LLM-Inference-Bench [12]", model: meta-llama/Meta-Llama-3-8B, gpu: "NVIDIA H100 80GB HBM3", tp: 4, scenario: batch, prompt_len: 2048, new_tokens: 2048, batch: 64, metric: total_tok_s, value: 7862.1}

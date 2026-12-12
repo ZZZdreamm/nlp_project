@@ -212,7 +212,7 @@ def test_literature_comparison(tmp_path):
     cli.main(["compare", str(d), "--out", str(tmp_path / "cmp")])
     cmp = (tmp_path / "cmp" / "comparison.md").read_text()
     assert "## Literatura vs pomiar" in cmp
-    assert "| LLM-Inference-Bench [12] | Meta-Llama-3-8B | batch | 1 | 128/128 | 1 | A100-SXM4-40GB | 140.2 |" in cmp
+    assert "| LLM-Inference-Bench [12] | Meta-Llama-3-8B | batch | 1 | 128/128 | 1 | NVIDIA A100-SXM4-40GB | 140.2 |" in cmp
 
 
 def test_compare_skips_empty_batch_plot(tmp_path):
@@ -257,3 +257,10 @@ def test_nvml_indices_mapping(monkeypatch):
     assert gpu.nvml_indices(0, 2) == [3, 5]
     monkeypatch.setattr(gpu, "_nvml_detect", lambda i: gpu.GPUInfo(count=2))   # cgroup: tylko nasze karty
     assert gpu.nvml_indices(0, 2) == [0, 1]
+
+
+def test_gpu_bandwidth_exact_name_wins():
+    t = {"NVIDIA H100 NVL": 3900, "NVIDIA H100": 3350}
+    assert theory.gpu_bandwidth_gbs("NVIDIA H100", t) == 3350        # Lem: sama nazwa, bez sufiksu
+    assert theory.gpu_bandwidth_gbs("NVIDIA H100 NVL", t) == 3900
+    assert theory.gpu_bandwidth_gbs("NVIDIA H100 PCIe", t) is None   # brak dokładnej nazwy = brak wartości
