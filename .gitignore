@@ -1,8 +1,8 @@
 __pycache__/
 *.egg-info/
 .venv/
-results/*
-!results/.gitkeep
+# wyniki trafiają do repo bez logów vLLM (login, ścieżki i adresy IP z klastra)
+results/**/*.log
 hf_cache/
 *.out
 *.err

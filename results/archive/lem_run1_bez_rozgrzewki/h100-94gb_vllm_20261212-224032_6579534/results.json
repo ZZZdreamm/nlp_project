@@ -1,0 +1,227 @@
+{
+  "gpu": {
+    "index": 0,
+    "name": "NVIDIA H100",
+    "memory_total_gb": 93.583984375,
+    "compute_capability": "9.0",
+    "driver": "595.112.07",
+    "cuda_runtime": "13.2",
+    "count": 1,
+    "supports_bf16": true,
+    "power_limit_w": 700.0,
+    "extra": {},
+    "slug": "h100-94gb"
+  },
+  "system": {
+    "hostname": "r16-12.lem.kdm.wcss.pl",
+    "platform": "Linux-5.14.0-741.29.1.el9_9.x86_64-x86_64-with-glibc2.34",
+    "python": "3.12.16",
+    "cpu": "x86_64",
+    "cpu_cores": 64,
+    "ram_gb": 1006.1,
+    "packages": {
+      "torch": "2.14.0+cu132",
+      "transformers": "5.25.1",
+      "vllm": "0.35.0",
+      "accelerate": null
+    }
+  },
+  "meta": {
+    "backend": "vllm",
+    "dtype": "bf16",
+    "timestamp": "2026-12-12T22:40:32",
+    "gpus_visible": 1,
+    "config": {
+      "backend": "vllm",
+      "dtype": "auto",
+      "seed": 0,
+      "scenarios": [
+        "context"
+      ],
+      "models": [
+        {
+          "id": "Qwen/Qwen2.5-7B-Instruct",
+          "params_b": 7.62
+        }
+      ],
+      "max_weights_fraction": 0.8,
+      "tensor_parallel": {
+        "sizes": [
+          1
+        ],
+        "min_params_b": 0
+      },
+      "prompt_token_range": [
+        100,
+        30000
+      ],
+      "latency": {
+        "prompt_len": 128,
+        "new_tokens": 128,
+        "warmup": 1,
+        "repeats": 3
+      },
+      "batch": {
+        "sizes": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          64
+        ],
+        "shapes": [
+          {
+            "prompt_len": 128,
+            "new_tokens": 64
+          }
+        ],
+        "warmup": 1,
+        "repeats": 2
+      },
+      "context": {
+        "lengths": [
+          1,
+          6144,
+          14336,
+          30720
+        ],
+        "new_tokens": 2048,
+        "warmup": 1,
+        "repeats": 2,
+        "max_model_len": 32768,
+        "yarn": null
+      },
+      "vllm": {
+        "gpu_memory_utilization": 0.9,
+        "enforce_eager": false,
+        "enable_prefix_caching": false
+      },
+      "gpu_bandwidth_gbs": {
+        "NVIDIA A100-SXM4-40GB": 1555,
+        "NVIDIA A100-PCIE-40GB": 1555,
+        "NVIDIA A100-SXM4-80GB": 2039,
+        "NVIDIA A100 80GB PCIe": 1935,
+        "NVIDIA H100 80GB HBM3": 3350,
+        "NVIDIA H100 NVL": 3900,
+        "NVIDIA H100 PCIe": 2000,
+        "NVIDIA H100": 3350,
+        "NVIDIA GeForce RTX 3090": 936,
+        "NVIDIA GeForce RTX 4090": 1008,
+        "NVIDIA GeForce RTX 5060 Ti": 448
+      },
+      "quick": {
+        "latency": {
+          "new_tokens": 32,
+          "repeats": 1
+        },
+        "batch": {
+          "sizes": [
+            1,
+            4,
+            16
+          ],
+          "shapes": [
+            {
+              "prompt_len": 128,
+              "new_tokens": 16
+            }
+          ]
+        },
+        "context": {
+          "lengths": [
+            512,
+            2048,
+            8192
+          ],
+          "new_tokens": 8
+        }
+      }
+    }
+  },
+  "models": [
+    {
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "params_b": 7.62,
+      "tp": 1,
+      "status": "ok",
+      "load_time_s": 72.33331713700318,
+      "weights_mem_gb": null,
+      "reserved_mem_gb": 82.22857666015625,
+      "dtype": "bf16",
+      "max_position": 32768,
+      "max_model_len": 32768,
+      "kv_cache_tokens": 1232896,
+      "kv_bytes_per_token": 57344,
+      "context": [
+        {
+          "batch": 1,
+          "prompt_len": 1,
+          "new_tokens": 2048,
+          "ttft_s": 0.010745183491962962,
+          "tpot_ms": 7.627780768686996,
+          "decode_tok_s": 131.09973009517083,
+          "prefill_tok_s": 93.06495331121768,
+          "e2e_s": 15.624812416994246,
+          "throughput_tok_s": 131.07357357919403,
+          "total_tok_s": 131.13757434754325,
+          "stdev_total_s": 0.0036366949934745207,
+          "peak_mem_gb": 82.72528076171875
+        },
+        {
+          "batch": 1,
+          "prompt_len": 6144,
+          "new_tokens": 2048,
+          "ttft_s": 0.14005425600043964,
+          "tpot_ms": 7.693111885197526,
+          "decode_tok_s": 129.98641056087075,
+          "prefill_tok_s": 43868.713279093165,
+          "e2e_s": 15.887854284999776,
+          "throughput_tok_s": 128.90349843739324,
+          "total_tok_s": 515.613993749573,
+          "stdev_total_s": 0.031003668991615996,
+          "peak_mem_gb": 83.55145263671875
+        },
+        {
+          "batch": 1,
+          "prompt_len": 14336,
+          "new_tokens": 2048,
+          "ttft_s": 0.3555786495053326,
+          "tpot_ms": 7.893151078892229,
+          "decode_tok_s": 126.69211446797061,
+          "prefill_tok_s": 40317.38131618334,
+          "e2e_s": 16.512858907997725,
+          "throughput_tok_s": 124.024556341851,
+          "total_tok_s": 992.196450734808,
+          "stdev_total_s": 0.009434530002181418,
+          "peak_mem_gb": 85.06903076171875
+        },
+        {
+          "batch": 1,
+          "prompt_len": 30720,
+          "new_tokens": 2048,
+          "ttft_s": 0.934614050995151,
+          "tpot_ms": 8.302327592821753,
+          "decode_tok_s": 120.44815009041642,
+          "prefill_tok_s": 32869.18270412284,
+          "e2e_s": 17.929478633501276,
+          "throughput_tok_s": 114.22529577482007,
+          "total_tok_s": 1827.604732397121,
+          "stdev_total_s": 0.0006320235042949207,
+          "peak_mem_gb": 86.22528076171875
+        }
+      ],
+      "max_context_ok": 30720,
+      "max_batch_ok": 0,
+      "theory": {
+        "weights_gib": 14.193356037139893,
+        "max_context_tokens": 1311323,
+        "bandwidth_gbs": 3350,
+        "decode_roofline_tok_s": 219.81627296587928
+      },
+      "mbu": null
+    }
+  ],
+  "skipped_models": []
+}

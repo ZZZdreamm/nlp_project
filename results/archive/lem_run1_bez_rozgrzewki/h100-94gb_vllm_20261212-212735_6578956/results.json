@@ -1,0 +1,288 @@
+{
+  "gpu": {
+    "index": 0,
+    "name": "NVIDIA H100",
+    "memory_total_gb": 93.583984375,
+    "compute_capability": "9.0",
+    "driver": "595.112.07",
+    "cuda_runtime": "13.2",
+    "count": 1,
+    "supports_bf16": true,
+    "power_limit_w": 700.0,
+    "extra": {},
+    "slug": "h100-94gb"
+  },
+  "system": {
+    "hostname": "r16-7.lem.kdm.wcss.pl",
+    "platform": "Linux-5.14.0-687.60.1.el9_8.x86_64-x86_64-with-glibc2.34",
+    "python": "3.12.16",
+    "cpu": "x86_64",
+    "cpu_cores": 64,
+    "ram_gb": 1006.1,
+    "packages": {
+      "torch": "2.14.0+cu132",
+      "transformers": "5.25.1",
+      "vllm": "0.35.0",
+      "accelerate": null
+    }
+  },
+  "meta": {
+    "backend": "vllm",
+    "dtype": "bf16",
+    "timestamp": "2026-12-12T21:27:35",
+    "gpus_visible": 1,
+    "config": {
+      "backend": "vllm",
+      "dtype": "auto",
+      "seed": 0,
+      "scenarios": [
+        "latency",
+        "batch",
+        "context"
+      ],
+      "models": [
+        {
+          "id": "Qwen/Qwen3-0.6B",
+          "params_b": 0.752
+        },
+        {
+          "id": "Qwen/Qwen3-1.7B",
+          "params_b": 2.03
+        },
+        {
+          "id": "Qwen/Qwen3-4B",
+          "params_b": 4.02
+        },
+        {
+          "id": "Qwen/Qwen3-8B",
+          "params_b": 8.19
+        },
+        {
+          "id": "Qwen/Qwen3-14B",
+          "params_b": 14.77
+        },
+        {
+          "id": "Qwen/Qwen3-32B",
+          "params_b": 32.76
+        }
+      ],
+      "max_weights_fraction": 0.8,
+      "tensor_parallel": {
+        "sizes": "auto",
+        "min_params_b": 4
+      },
+      "prompt_token_range": [
+        100,
+        30000
+      ],
+      "latency": {
+        "prompt_len": 128,
+        "new_tokens": 32,
+        "warmup": 1,
+        "repeats": 1
+      },
+      "batch": {
+        "sizes": [
+          1,
+          4,
+          16
+        ],
+        "shapes": [
+          {
+            "prompt_len": 128,
+            "new_tokens": 16
+          }
+        ],
+        "warmup": 1,
+        "repeats": 2
+      },
+      "context": {
+        "lengths": [
+          512,
+          2048,
+          8192
+        ],
+        "new_tokens": 8,
+        "warmup": 0,
+        "repeats": 1,
+        "max_model_len": "auto",
+        "yarn": {
+          "factor": 4.0,
+          "original_max_position_embeddings": 32768
+        }
+      },
+      "vllm": {
+        "gpu_memory_utilization": 0.9,
+        "enforce_eager": false,
+        "enable_prefix_caching": false
+      },
+      "gpu_bandwidth_gbs": {
+        "A100-SXM4-40GB": 1555,
+        "A100-PCIE-40GB": 1555,
+        "A100-SXM4-80GB": 2039,
+        "A100 80GB PCIe": 1935,
+        "H100 80GB HBM3": 3350,
+        "H100 NVL": 3900,
+        "H100 PCIe": 2000,
+        "RTX 3090": 936,
+        "RTX 4090": 1008,
+        "RTX 5060 Ti": 448
+      },
+      "quick": {
+        "latency": {
+          "new_tokens": 32,
+          "repeats": 1
+        },
+        "batch": {
+          "sizes": [
+            1,
+            4,
+            16
+          ],
+          "shapes": [
+            {
+              "prompt_len": 128,
+              "new_tokens": 16
+            }
+          ]
+        },
+        "context": {
+          "lengths": [
+            512,
+            2048,
+            8192
+          ],
+          "new_tokens": 8
+        }
+      }
+    }
+  },
+  "models": [
+    {
+      "model": "Qwen/Qwen3-0.6B",
+      "params_b": 0.752,
+      "tp": 1,
+      "status": "ok",
+      "load_time_s": 116.47965094004758,
+      "weights_mem_gb": null,
+      "reserved_mem_gb": 83.48052978515625,
+      "dtype": "bf16",
+      "max_position": 40960,
+      "max_model_len": 131072,
+      "kv_cache_tokens": 752128,
+      "kv_bytes_per_token": 114688,
+      "latency": {
+        "batch": 1,
+        "prompt_len": 128,
+        "new_tokens": 32,
+        "ttft_s": 0.00680225994437933,
+        "tpot_ms": 1.721572679197115,
+        "decode_tok_s": 580.8642365690695,
+        "prefill_tok_s": 18817.275588793942,
+        "e2e_s": 0.0601710129994899,
+        "throughput_tok_s": 531.8175381270593,
+        "total_tok_s": 2659.0876906352964,
+        "stdev_total_s": 0.0,
+        "peak_mem_gb": 84.00848388671875
+      },
+      "batch": [
+        {
+          "batch": 1,
+          "prompt_len": 128,
+          "new_tokens": 16,
+          "ttft_s": 0.006187210499774665,
+          "tpot_ms": 1.721746901360651,
+          "decode_tok_s": 580.805459391114,
+          "prefill_tok_s": 20687.836627614608,
+          "e2e_s": 0.03201341402018443,
+          "throughput_tok_s": 499.7904937571486,
+          "total_tok_s": 4498.114443814337,
+          "stdev_total_s": 4.393100971356034e-05,
+          "peak_mem_gb": 84.00848388671875
+        },
+        {
+          "batch": 4,
+          "prompt_len": 128,
+          "new_tokens": 16,
+          "ttft_s": 0.0063480749959126115,
+          "tpot_ms": 1.7473521991632879,
+          "decode_tok_s": 2289.1778783438067,
+          "prefill_tok_s": 80654.37165277124,
+          "e2e_s": 0.03255835798336193,
+          "throughput_tok_s": 1965.701096864451,
+          "total_tok_s": 17691.30987178006,
+          "stdev_total_s": 0.00015936995623633265,
+          "peak_mem_gb": 84.13348388671875
+        },
+        {
+          "batch": 16,
+          "prompt_len": 128,
+          "new_tokens": 16,
+          "ttft_s": 0.023384427011478692,
+          "tpot_ms": 2.0719706003243723,
+          "decode_tok_s": 7722.11729138201,
+          "prefill_tok_s": 87579.65286020051,
+          "e2e_s": 0.05446398601634428,
+          "throughput_tok_s": 4700.353733257351,
+          "total_tok_s": 42303.18359931616,
+          "stdev_total_s": 0.006930008006747812,
+          "peak_mem_gb": 84.13348388671875
+        }
+      ],
+      "context": [
+        {
+          "batch": 1,
+          "prompt_len": 512,
+          "new_tokens": 8,
+          "ttft_s": 0.0053190309554338455,
+          "tpot_ms": 1.8575741477044565,
+          "decode_tok_s": 538.3365187525757,
+          "prefill_tok_s": 96258.13504186287,
+          "e2e_s": 0.01832204998936504,
+          "throughput_tok_s": 436.63236399003205,
+          "total_tok_s": 28381.103659352084,
+          "stdev_total_s": 0.0,
+          "peak_mem_gb": 84.13348388671875
+        },
+        {
+          "batch": 1,
+          "prompt_len": 2048,
+          "new_tokens": 8,
+          "ttft_s": 0.009091911022551358,
+          "tpot_ms": 1.932418140183602,
+          "decode_tok_s": 517.4863448057823,
+          "prefill_tok_s": 225255.1740684868,
+          "e2e_s": 0.022618838003836572,
+          "throughput_tok_s": 353.68748821858367,
+          "total_tok_s": 90897.684472176,
+          "stdev_total_s": 0.0,
+          "peak_mem_gb": 84.13348388671875
+        },
+        {
+          "batch": 1,
+          "prompt_len": 8192,
+          "new_tokens": 8,
+          "ttft_s": 0.03141186200082302,
+          "tpot_ms": 2.2329668614215086,
+          "decode_tok_s": 447.83468007375586,
+          "prefill_tok_s": 260793.19970861205,
+          "e2e_s": 0.04704263003077358,
+          "throughput_tok_s": 170.05851915096352,
+          "total_tok_s": 174309.9821297376,
+          "stdev_total_s": 0.0,
+          "peak_mem_gb": 84.32098388671875
+        }
+      ],
+      "max_context_ok": 8192,
+      "max_batch_ok": 16,
+      "theory": {
+        "weights_gib": 1.4007091522216797,
+        "max_context_tokens": 775430,
+        "bandwidth_gbs": null,
+        "decode_roofline_tok_s": null
+      },
+      "mbu": null
+    }
+  ],
+  "skipped_models": []
+}

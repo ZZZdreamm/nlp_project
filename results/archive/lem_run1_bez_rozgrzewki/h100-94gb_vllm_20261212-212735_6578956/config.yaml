@@ -1,0 +1,79 @@
+backend: vllm
+dtype: auto
+seed: 0
+scenarios:
+- latency
+- batch
+- context
+models:
+- id: Qwen/Qwen3-0.6B
+  params_b: 0.752
+- id: Qwen/Qwen3-1.7B
+  params_b: 2.03
+- id: Qwen/Qwen3-4B
+  params_b: 4.02
+- id: Qwen/Qwen3-8B
+  params_b: 8.19
+- id: Qwen/Qwen3-14B
+  params_b: 14.77
+- id: Qwen/Qwen3-32B
+  params_b: 32.76
+max_weights_fraction: 0.8
+tensor_parallel:
+  sizes: auto
+  min_params_b: 4
+prompt_token_range:
+- 100
+- 30000
+latency:
+  prompt_len: 128
+  new_tokens: 32
+  warmup: 1
+  repeats: 1
+batch:
+  sizes: &id001
+  - 1
+  - 4
+  - 16
+  shapes: &id002
+  - prompt_len: 128
+    new_tokens: 16
+  warmup: 1
+  repeats: 2
+context:
+  lengths: &id003
+  - 512
+  - 2048
+  - 8192
+  new_tokens: 8
+  warmup: 0
+  repeats: 1
+  max_model_len: auto
+  yarn:
+    factor: 4.0
+    original_max_position_embeddings: 32768
+vllm:
+  gpu_memory_utilization: 0.9
+  enforce_eager: false
+  enable_prefix_caching: false
+gpu_bandwidth_gbs:
+  A100-SXM4-40GB: 1555
+  A100-PCIE-40GB: 1555
+  A100-SXM4-80GB: 2039
+  A100 80GB PCIe: 1935
+  H100 80GB HBM3: 3350
+  H100 NVL: 3900
+  H100 PCIe: 2000
+  RTX 3090: 936
+  RTX 4090: 1008
+  RTX 5060 Ti: 448
+quick:
+  latency:
+    new_tokens: 32
+    repeats: 1
+  batch:
+    sizes: *id001
+    shapes: *id002
+  context:
+    lengths: *id003
+    new_tokens: 8
