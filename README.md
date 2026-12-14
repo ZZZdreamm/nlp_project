@@ -20,7 +20,7 @@ pytest                                        # testy logiki
 Wynik: `results/<gpu-slug>_<backend>_<czas>/{results.json,report.md,config.yaml,*.png,run_*.log}`.
 Wybór GPU na maszynie wielokartowej: `--device N` (lub `CUDA_VISIBLE_DEVICES`).
 
-Pełny opis projektu: [docs/DOKUMENTACJA.md](docs/DOKUMENTACJA.md).
+Pełny opis projektu: [docs/DOKUMENTACJA.md](docs/DOKUMENTACJA.md). Rozwiązanie i wyniki pomiarów: [docs/DOKUMENTACJA_WYNIKOW.md](docs/DOKUMENTACJA_WYNIKOW.md).
 
 ## Jak to działa
 - `llmbench/gpu.py` - detekcja (NVML → nvidia-smi → torch): nazwa, VRAM, compute capability, sterownik, bf16.
