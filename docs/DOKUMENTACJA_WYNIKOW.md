@@ -124,6 +124,34 @@ Tabela 5: Planowane technologie.
 
 Pierwsza wersja narzędzia llmbench jest już gotowa. Składa się z modułów do wykrywania GPU (gpu.py), uruchamiania modelu w silniku inferencji (backends.py), wykonywania testów (bench.py), tworzenia raportów i wykresów (report.py) oraz interfejsu wiersza poleceń (cli.py). Wszystkie parametry testów (modele, długości promptów, rozmiary batcha, liczba powtórzeń) są w pliku configs/default.yaml i można je nadpisać flagami wiersza poleceń.
 
+## Literatura
+
+[1] R. Pope i in., „Efficiently Scaling Transformer Inference”, w Proceedings of Machine Learning and Systems, D. Song, M. Carbin, i T. Chen, Red., 2023, s. 606–624. doi: 10.48550/arXiv.2211.05102.
+
+[2] A. Vaswani i in., „Attention is All you Need”, w Advances in Neural Information Processing Systems, I. Guyon, U. Von Luxburg, S. Bengio, H. Wallach, R. Fergus, S. Vishwanathan, i R. Garnett, Red., Curran Associates, Inc., 2017. doi: 10.48550/arXiv.1706.03762.
+
+[3] Z. Yuan i in., „LLM Inference Unveiled: Survey and Roofline Model Insights”. 2024. doi: 10.48550/arXiv.2402.16363.
+
+[4] Qwen i in., „Qwen2.5 Technical Report”. 2025. doi: 10.48550/arXiv.2412.15115.
+
+[5] J. Ainslie, J. Lee-Thorp, M. de Jong, Y. Zemlyanskiy, F. Lebrón, i S. Sanghai, „GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints”, w Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing, H. Bouamor, J. Pino, i K. Bali, Red., Singapore: Association for Computational Linguistics, grudz. 2023, s. 4895–4901. doi: 10.18653/v1/2023.emnlp-main.298.
+
+[6] S. Williams, A. Waterman, i D. Patterson, „Roofline: An Insightful Visual Performance Model for Multicore Architectures”, Communications of the ACM, t. 52, nr 4, s. 65–76, kwi. 2009, doi: 10.1145/1498765.1498785.
+
+[7] M. Agarwal, A. Qureshi, N. Sardana, L. Li, J. Quevedo, i D. Khudia, „LLM Inference Performance Engineering: Best Practices”. Databricks (MosaicML) blog, październik 2023. Dostęp: 23 listopad 2026. [Online]. Dostępne na: https://www.databricks.com/blog/llm-inference-performance-engineering-best-practices
+
+[8] T. Wolf i in., „Transformers: State-of-the-Art Natural Language Processing”, w Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing: System Demonstrations, Online: Association for Computational Linguistics, paź. 2020, s. 38–45. doi: 10.18653/v1/2020.emnlp-demos.6.
+
+[9] G.-I. Yu, J. S. Jeong, G.-W. Kim, S. Kim, i B.-G. Chun, „Orca: A Distributed Serving System for Transformer-Based Generative Models”, w 16th USENIX Symposium on Operating Systems Design and Implementation (OSDI 22), Carlsbad, CA: USENIX Association, 2022, s. 521–538. Dostępne na: https://www.usenix.org/conference/osdi22/presentation/yu
+
+[10] W. Kwon i in., „Efficient Memory Management for Large Language Model Serving with PagedAttention”, w Proceedings of the 29th Symposium on Operating Systems Principles (SOSP ’23), Koblenz, Germany: ACM, 2023, s. 611–626. doi: 10.1145/3600006.3613165.
+
+[11] T. Dao, D. Y. Fu, S. Ermon, A. Rudra, i C. Ré, „FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness”, w Advances in Neural Information Processing Systems 35 (NeurIPS 2022), 2022, s. 16344–16359. doi: 10.52202/068431-1189.
+
+[12] K. T. Chitty-Venkata i in., „LLM-Inference-Bench: Inference Benchmarking of Large Language Models on AI Accelerators”, w SC24-W: Workshops of the International Conference for High Performance Computing, Networking, Storage and Analysis, Atlanta, GA, USA: IEEE, 2024, s. 1362–1379. doi: 10.1109/SCW63240.2024.00178.
+
+[13] Qwen Team, „Qwen2.5 Speed Benchmark”. Qwen documentation (v2.5), 2024. Dostęp: 23 listopad 2026. [Online]. Dostępne na: https://qwen.readthedocs.io/en/v2.5/benchmark/speed_benchmark.html
+
 ## 5 Zastosowane rozwiązania
 
 
